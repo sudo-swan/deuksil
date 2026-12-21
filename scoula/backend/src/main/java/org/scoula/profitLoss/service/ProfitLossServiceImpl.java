@@ -125,7 +125,7 @@ public class ProfitLossServiceImpl implements ProfitLossService {
         int contractMonths = (int) ChronoUnit.MONTHS.between(deposit.getJoinDate(), deposit.getMaturityDate());
 
         // STEP 2 경과월수: join_date ~ 오늘, Asia/Seoul 타임존 기준 (타임존이 어긋나면 경과월수가 밀려
-        // 중도해지이율 구간이 바뀐다 — CLAUDE.md에 명시된 함정)
+        // 중도해지이율 구간이 바뀐다)
         int elapsedMonths = (int) ChronoUnit.MONTHS.between(deposit.getJoinDate(), LocalDate.now(DEPOSIT_TIMEZONE));
 
         try {
