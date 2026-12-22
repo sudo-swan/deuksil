@@ -104,17 +104,23 @@ export DEPOSIT_ENC_KEY="test-key-for-unit-tests-only-123456"
 ## 실행 방법
 
 ```bash
-# 화면 (저장소 루트에서)
+# 1. DB 만들기 (저장소 루트에서)
+mysql -u root -p < scoula/backend/db/schema.sql
+mysql -u root -p < scoula/backend/db/seed.sql
+
+# 2. 화면 빌드. 결과물은 backend의 webapp/resources에 생긴다
 cd scoula/frontend
 npm install
-npm run dev
+npm run build
 
-# 서버: WAR 빌드 후 Tomcat에 배포 (저장소 루트에서)
-cd scoula/backend
+# 3. 서버: WAR 빌드 후 Tomcat 9의 ROOT에 배포
+cd ../backend
 ./gradlew war
 ```
 
-서버 실행에는 MySQL과 아래 환경변수가 필요합니다. DB 접속 정보는 `application.properties`에서 설정합니다.
+화면을 고치면서 볼 때는 서버를 켜 둔 채 `scoula/frontend`에서 `npm run dev`를 실행합니다.
+
+서버 실행에는 아래 환경변수가 필요합니다. DB 접속 정보는 `application.properties`에서 설정합니다.
 
 | 환경변수 | 용도 |
 |---|---|
